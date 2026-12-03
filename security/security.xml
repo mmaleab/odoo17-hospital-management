@@ -1,0 +1,17 @@
+<odoo>
+    <record id="appointment_record_rule" model="ir.rule">
+        <field name="name">Doctor Appointment Rule</field>
+        <field name="model_id" ref="model_the_appointments"/>
+        <!-- استخدام حقول شرعية مقبولة داخل الـ Domain -->
+        <field name="domain_force">[
+            '|',
+            ('doctor_id', '=', user.id),
+            (user.is_supervisor, '=', True)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<odoo>
+
+    <!-- Medicines Form View -->
+    <record id="the_medicines_form" model="ir.ui.view">
+        <field name="name">the.medicines.form</field>
+        <field name="model">the.medicines</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="effective_material"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Medicines Tree View -->
+    <record id="the_medicines_tree" model="ir.ui.view">
+        <field name="name">the.medicines.tree</field>
+        <field name="model">the.medicines</field>
+        <field name="arch" type="xml">
+            <tree string="Medicines">
+                <field name="name"/>
+                <field name="effective_material"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Medicines Action -->
+    <record id="my_hospital.action_medicines" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">the.medicines</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add the first medicine...
+            </p>
+        </field>
+    </record>
+
+</odoo>
