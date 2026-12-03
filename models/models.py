@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+from datetime import date
+
 from odoo import models, fields, api, _
 
 
@@ -8,10 +10,21 @@ class Patients(models.Model):
 
     is_patient = fields.Boolean(string="Is Patient")
     birthdate = fields.Date(string="Birthdate")
-    age = fields.Integer(string="Age")
+    age = fields.Integer(string="Age", compute='_compute_age')
     app_count = fields.Integer(string='Count', compute='_compute_app_count')
 
+    @api.depends('birthdate')
+    def _compute_age(self):
+        today = date.today()
+        for rec in self:
+            b = rec.birthdate
+            if b:
+                rec.age = today.year - b.year - ((today.month, today.day) < (b.month, b.day))
+            else:
+                rec.age = 0
+
     def get_appointments(self):
+        self.ensure_one()
         return {
             'name': _('Appointments'),
             'res_model': 'the.appointments',
